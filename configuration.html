@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration | Prakash Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .config-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .config-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .config-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+        }
+
+        .config-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .config-title {
+            color: var(--primary-neon);
+            font-family: var(--font-headers);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .config-desc {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span style="font-size: 1.8rem;">🖥️</span> Prakash Computer
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                ☰
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="btn-cta">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="config-container">
+            <h1 style="text-align: center; margin-bottom: 1rem;">System <span class="text-neon">Configuration</span>
+            </h1>
+            <p style="text-align: center; color: #888; margin-bottom: 3rem;">Manage your application settings and data.
+            </p>
+
+            <div class="config-grid">
+                <a href="quotation.html" class="config-card">
+                    <span class="config-icon">📄</span>
+                    <span class="config-title">Quotation System</span>
+                    <span class="config-desc">Create, edit, and print quotations for clients.</span>
+                </a>
+
+                <a href="items.html" class="config-card">
+                    <span class="config-icon">📦</span>
+                    <span class="config-title">Item Management</span>
+                    <span class="config-desc">Manage product catalog, prices, and categories.</span>
+                </a>
+
+                <a href="profile.html" class="config-card">
+                    <span class="config-icon">👤</span>
+                    <span class="config-title">Owner Profile</span>
+                    <span class="config-desc">Update business details and change password.</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Prakash Computer</h3>
+                <p>Level up your tech game. Sales, Service, and Security.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="line-height: 2;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📍 Behind St. Teresa's Girls High School, KGF</p>
+                <p>📞 +91 88610 91077</p>
+                <p>✉️ prakashcomputers007@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Prakash Computer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!Auth.isOwner()) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

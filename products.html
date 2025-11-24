@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Prakash Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border: 1px solid var(--primary-neon);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-neon);
+        }
+
+        .sidebar {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%;
+        }
+
+        .filter-list {
+            list-style: none;
+        }
+
+        .filter-list li {
+            margin-bottom: 1rem;
+        }
+
+        .filter-list label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ccc;
+        }
+
+        .filter-list input[type="checkbox"] {
+            accent-color: var(--primary-neon);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span style="font-size: 1.8rem;">🖥️</span> Prakash Computer
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                ☰
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="text-neon">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="btn-cta">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="display: flex; min-height: 80vh;">
+        <!-- Sidebar Filter -->
+        <aside class="sidebar" style="width: 250px; flex-shrink: 0; display: none;" id="filter-sidebar">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary-neon);">Categories</h3>
+            <ul class="filter-list" id="category-filters">
+                <!-- Populated via JS -->
+            </ul>
+        </aside>
+
+        <section style="flex-grow: 1; padding: 4rem 5%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4rem;">
+                <h1 style="font-size: 3rem; margin: 0;">Our <span class="text-neon">Arsenal</span></h1>
+                <button id="add-product-btn" class="btn-cta owner-only" onclick="openProductModal()"
+                    style="display: none;">+ Add Product</button>
+            </div>
+
+            <div id="product-list" class="product-grid">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- PRODUCT MODAL -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <h2 id="modal-title" style="margin-bottom: 1.5rem; text-align: center;">Add Product</h2>
+            <form id="product-form" onsubmit="event.preventDefault(); saveProduct();">
+                <input type="hidden" id="prod-id">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Description</label>
+                    <input type="text" id="prod-desc" required style="width: 100%; padding: 0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Category</label>
+                    <select id="prod-category"
+                        style="width: 100%; padding: 0.5rem; background: #222; color: white; border: 1px solid #444;">
+                        <!-- Populated via JS -->
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Configuration</label>
+                    <input type="text" id="prod-config" style="width: 100%; padding: 0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Price (₹)</label>
+                    <input type="number" id="prod-price" required min="0" step="0.01"
+                        style="width: 100%; padding: 0.5rem;">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Prakash Computer</h3>
+                <p>Level up your tech game. Sales, Service, and Security.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="line-height: 2;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📍 Behind St. Teresa's Girls High School, KGF</p>
+                <p>📞 +91 88610 91077</p>
+                <p>✉️ prakashcomputers007@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Prakash Computer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryFilters();
+            renderProducts();
+
+            // Show sidebar if desktop
+            if (window.innerWidth > 768) {
+                document.getElementById('filter-sidebar').style.display = 'block';
+            }
+        });
+
+        function renderCategoryFilters() {
+            const list = document.getElementById('category-filters');
+            const categories = Categories.get();
+
+            let html = `<li><label><input type="checkbox" value="all" checked onchange="filterProducts()"> All Systems</label></li>`;
+            categories.forEach(c => {
+                html += `<li><label><input type="checkbox" value="${c}" onchange="filterProducts()"> ${c}</label></li>`;
+            });
+            list.innerHTML = html;
+        }
+
+        function filterProducts() {
+            const checkboxes = document.querySelectorAll('#category-filters input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
+
+            // If "all" is checked, ignore others. If others checked, uncheck "all" (logic can be improved)
+            // Simple logic: if 'all' is checked, show all. Else show matches.
+
+            // Actually, let's just re-render based on selection
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const list = document.getElementById('product-list');
+            const catalog = Catalog.get();
+
+            // Filter logic
+            const checkboxes = document.querySelectorAll('#category-filters input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
+            const showAll = checked.includes('all') || checked.length === 0;
+
+            const filtered = showAll ? catalog : catalog.filter(item => checked.includes(item.category));
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem;">No products found.</p>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => `
+                <div class="product-card">
+                    <div style="height: 200px; background: #111; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <span style="font-size: 3rem;">${getCategoryIcon(item.category)}</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <h3 style="font-size: 1.2rem;">${item.desc}</h3>
+                            ${Auth.isOwner() ? `
+                                <div>
+                                    <button onclick="openProductModal(${item.id})" style="background:none; border:none; cursor:pointer; font-size:1rem;">✏️</button>
+                                    <button onclick="deleteProduct(${item.id})" style="background:none; border:none; cursor:pointer; font-size:1rem;">🗑️</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <p style="color: #888; font-size: 0.9rem; margin-bottom: 0.5rem;">${item.config || ''}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                            <span style="font-weight: bold; color: var(--primary-neon); font-size: 1.2rem;">₹${parseFloat(item.price).toLocaleString()}</span>
+                            <button onclick="addToQuote('${item.desc}')" style="padding: 0.5rem 1rem; border: 1px solid var(--primary-neon); color: var(--primary-neon); background: transparent; cursor: pointer;">GET QUOTE</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            if (!category) return '📦';
+            const lower = category.toLowerCase();
+            if (lower.includes('laptop')) return '💻';
+            if (lower.includes('desktop') || lower.includes('pc')) return '🖥️';
+            if (lower.includes('security') || lower.includes('cctv')) return '👁️';
+            if (lower.includes('accessory')) return '🖱️';
+            return '📦';
+        }
+
+        // Modal Logic
+        function openProductModal(id = null) {
+            const modal = document.getElementById('product-modal');
+            const title = document.getElementById('modal-title');
+
+            updateProductCategoryDropdown();
+
+            if (id) {
+                const catalog = Catalog.get();
+                const item = catalog.find(i => i.id == id);
+                if (item) {
+                    title.textContent = 'Edit Product';
+                    document.getElementById('prod-id').value = item.id;
+                    document.getElementById('prod-desc').value = item.desc;
+                    document.getElementById('prod-config').value = item.config;
+                    document.getElementById('prod-category').value = item.category || 'Laptops';
+                    document.getElementById('prod-price').value = item.price;
+                }
+            } else {
+                title.textContent = 'Add Product';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-desc').value = '';
+                document.getElementById('prod-config').value = '';
+                document.getElementById('prod-category').value = 'Laptops';
+                document.getElementById('prod-price').value = '';
+            }
+            modal.classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.remove('active');
+        }
+
+        function updateProductCategoryDropdown() {
+            const select = document.getElementById('prod-category');
+            const categories = Categories.get();
+            select.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+
+        function saveProduct() {
+            const id = document.getElementById('prod-id').value;
+            const desc = document.getElementById('prod-desc').value;
+            const config = document.getElementById('prod-config').value;
+            const category = document.getElementById('prod-category').value;
+            const price = parseFloat(document.getElementById('prod-price').value);
+
+            if (id) {
+                // Edit
+                const catalog = Catalog.get();
+                const index = catalog.findIndex(i => i.id == id);
+                if (index !== -1) {
+                    catalog[index] = { ...catalog[index], desc, config, category, price };
+                    Catalog.save(catalog);
+                }
+            } else {
+                // Add
+                Catalog.add({ desc, config, category, price });
+            }
+
+            closeProductModal();
+            renderProducts();
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Delete this product?')) {
+                Catalog.delete(id);
+                renderProducts();
+            }
+        }
+
+        function addToQuote(desc) {
+            if (confirm(`Go to Quotation page to create a quote for ${desc}?`)) {
+                window.location.href = 'quotation.html';
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = function (event) {
+            if (event.target == document.getElementById('product-modal')) {
+                closeProductModal();
+            }
+        }
+    </script>
+</body>
+
+</html>

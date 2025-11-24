@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Prakash Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span style="font-size: 1.8rem;">🖥️</span> Prakash Computer
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                ☰
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html" class="text-neon">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="btn-cta">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header"
+            style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover; padding: 6rem 5%; text-align: center;">
+            <h1 style="color: var(--primary-neon); margin-bottom: 1rem; font-size: 3rem;">Technical <span
+                    class="text-accent">Support</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Professional repairs, system upgrades, and
+                security grid installation.</p>
+        </section>
+
+        <section class="services-list" style="padding: 6rem 5%; max-width: 1400px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <!-- Service 1 -->
+                <div class="service-item" style="display: flex; gap: 1.5rem;">
+                    <div style="font-size: 2.5rem; color: var(--primary-neon);">🛠️</div>
+                    <div>
+                        <h3>System Repair</h3>
+                        <p style="margin-bottom: 1rem;">Critical diagnostics and repair for all gaming rigs and
+                            workstations. We fix what others can't.</p>
+                        <ul style="list-style: none; padding-left: 0; color: #888;">
+                            <li>► Chip-level diagnostics</li>
+                            <li>► Thermal throttling fixes</li>
+                            <li>► Malware purge</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-item" style="display: flex; gap: 1.5rem;">
+                    <div style="font-size: 2.5rem; color: var(--accent-red);">👁️</div>
+                    <div>
+                        <h3>Security Grid</h3>
+                        <p style="margin-bottom: 1rem;">Deploy advanced CCTV networks. Night vision, motion detection,
+                            and remote uplink capabilities.</p>
+                        <ul style="list-style: none; padding-left: 0; color: #888;">
+                            <li>► Strategic camera placement</li>
+                            <li>► DVR/NVR configuration</li>
+                            <li>► Mobile command center setup</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-item" style="display: flex; gap: 1.5rem;">
+                    <div style="font-size: 2.5rem; color: var(--secondary-neon);">⚙️</div>
+                    <div>
+                        <h3>Annual Maintenance</h3>
+                        <p style="margin-bottom: 1rem;">Keep your infrastructure at peak performance. Scheduled
+                            maintenance for zero downtime.</p>
+                        <ul style="list-style: none; padding-left: 0; color: #888;">
+                            <li>► Performance optimization</li>
+                            <li>► Hardware health checks</li>
+                            <li>► Priority support channel</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-item" style="display: flex; gap: 1.5rem;">
+                    <div style="font-size: 2.5rem; color: var(--primary-neon);">💾</div>
+                    <div>
+                        <h3>Data Retrieval</h3>
+                        <p style="margin-bottom: 1rem;">Mission-critical data recovery from corrupted drives and
+                            accidental wipes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="booking-form" style="background-color: #0f1014; padding: 6rem 5%;">
+            <div
+                style="max-width: 700px; margin: 0 auto; background: var(--bg-card); padding: 3rem; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-neon);">Initialize Service
+                    Request</h2>
+                <form>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #888;">Codename / Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #888;">Comms / Phone</label>
+                            <input type="tel" required>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: #888;">Mission Type</label>
+                        <select>
+                            <option>Hardware Repair</option>
+                            <option>Security Installation</option>
+                            <option>Maintenance Contract</option>
+                            <option>Data Recovery</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: #888;">Briefing / Issue
+                            Description</label>
+                        <textarea rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn-cta" style="width: 100%;">Transmit Request</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Prakash Computer</h3>
+                <p>Level up your tech game. Sales, Service, and Security.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="line-height: 2;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📍 Behind St. Teresa's Girls High School, KGF</p>
+                <p>📞 +91 88610 91077</p>
+                <p>✉️ prakashcomputers007@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Prakash Computer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

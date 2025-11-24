@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Profile | Prakash Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .profile-section {
+            background: var(--bg-card);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-section h3 {
+            color: var(--primary-neon);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span style="font-size: 1.8rem;">🖥️</span> Prakash Computer
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                ☰
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="btn-cta">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <h2 style="margin-bottom: 2rem;">Owner <span class="text-neon">Profile</span></h2>
+
+        <!-- Business Details Section -->
+        <section class="profile-section">
+            <h3>Business Details</h3>
+            <form id="profile-form" onsubmit="event.preventDefault(); saveProfile();" data-custom-submit>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Owner Name</label>
+                        <input type="text" id="owner-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" id="business-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="owner-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" id="owner-phone" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Address (For Quotations)</label>
+                        <textarea id="owner-address" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-top: 1rem;">
+                    <button type="submit" class="btn-primary">Save Details</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Security Section -->
+        <section class="profile-section">
+            <h3>Security Settings</h3>
+            <form id="password-form" onsubmit="event.preventDefault(); changePassword();" data-custom-submit>
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="current-password" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirm-password" required>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-top: 1rem;">
+                    <button type="submit" class="btn-danger">Update Password</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Prakash Computer</h3>
+                <p>Level up your tech game. Sales, Service, and Security.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="line-height: 2;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📍 Behind St. Teresa's Girls High School, KGF</p>
+                <p>📞 +91 88610 91077</p>
+                <p>✉️ prakashcomputers007@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Prakash Computer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!Auth.isOwner()) {
+                window.location.href = 'index.html';
+                return;
+            }
+            loadProfile();
+        });
+
+        function loadProfile() {
+            const profile = JSON.parse(localStorage.getItem('ownerProfile')) || {
+                name: 'Vipin Tom',
+                businessName: 'Prakash Computer',
+                email: 'PRAKASHCOMPUTERS007@GMAIL.COM',
+                phone: '8861091077',
+                address: "Behind St. Teresa's Girls High School,\n4th Cross Road, Robertsonpet,\nKolar Gold Fields, Karnataka\nPincode - 563122"
+            };
+
+            document.getElementById('owner-name').value = profile.name;
+            document.getElementById('business-name').value = profile.businessName;
+            document.getElementById('owner-email').value = profile.email;
+            document.getElementById('owner-phone').value = profile.phone;
+            document.getElementById('owner-address').value = profile.address;
+        }
+
+        function saveProfile() {
+            const profile = {
+                name: document.getElementById('owner-name').value,
+                businessName: document.getElementById('business-name').value,
+                email: document.getElementById('owner-email').value,
+                phone: document.getElementById('owner-phone').value,
+                address: document.getElementById('owner-address').value
+            };
+
+            localStorage.setItem('ownerProfile', JSON.stringify(profile));
+            alert('Profile updated successfully!');
+        }
+
+        function changePassword() {
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-password').value;
+
+            const storedPassword = localStorage.getItem('ownerPassword') || 'admin123';
+
+            if (current !== storedPassword) {
+                alert('Incorrect current password!');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert('New passwords do not match!');
+                return;
+            }
+
+            if (newPass.length < 4) {
+                alert('Password must be at least 4 characters long.');
+                return;
+            }
+
+            localStorage.setItem('ownerPassword', newPass);
+            alert('Password changed successfully! Please login again.');
+            Auth.logout();
+        }
+    </script>
+</body>
+
+</html>

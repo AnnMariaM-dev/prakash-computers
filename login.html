@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Prakash Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .login-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border: 1px solid var(--primary-neon);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo"><span style="font-size: 1.8rem;">🖥️</span> Prakash Computer</div>
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="btn-cta">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-neon);">Owner Login</h2>
+            <form onsubmit="event.preventDefault(); handleLogin();" data-custom-submit>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter admin password">
+                </div>
+                <button type="submit" class="btn-cta" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                    <a href="index.html" style="color: #888;">Back to Home</a>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        function handleLogin() {
+            const pass = document.getElementById('login-password').value;
+            Auth.login(pass);
+        }
+    </script>
+</body>
+
+</html>

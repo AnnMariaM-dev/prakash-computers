@@ -1,0 +1,316 @@
+:root {
+  --bg-dark: #0b0c10;
+  --bg-card: #1f2833;
+  --primary-neon: #66fcf1;
+  --secondary-neon: #45a29e;
+  --accent-red: #ff0055;
+  --text-main: #c5c6c7;
+  --text-bright: #ffffff;
+  --font-headers: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --glass-bg: rgba(31, 40, 51, 0.7);
+  --glass-border: 1px solid rgba(102, 252, 241, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-headers);
+  color: var(--text-bright);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Header & Nav */
+header {
+  background-color: rgba(11, 12, 16, 0.95);
+  border-bottom: 1px solid var(--secondary-neon);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-neon);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 1.1rem;
+  position: relative;
+  cursor: pointer;
+  color: var(--primary-neon);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--primary-neon);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-dark);
+    padding: 1rem;
+    border-bottom: 1px solid var(--secondary-neon);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* --- BUTTONS --- */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-cta {
+  padding: 0.6rem 1.5rem;
+  border-radius: 4px;
+  font-family: var(--font-headers);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 0.9rem;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Primary Button (Solid Neon) */
+.btn-primary {
+  background: var(--primary-neon);
+  color: var(--bg-dark);
+  box-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+}
+
+.btn-primary:hover {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(102, 252, 241, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button (Glass/Outline) */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--primary-neon);
+  color: var(--primary-neon);
+}
+
+.btn-secondary:hover {
+  background: rgba(102, 252, 241, 0.1);
+  box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Danger Button (Red Outline) */
+.btn-danger {
+  background: rgba(255, 0, 85, 0.05);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+}
+
+.btn-danger:hover {
+  background: var(--accent-red);
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+  transform: translateY(-2px);
+}
+
+/* CTA Button (Polygon Shape) */
+.btn-cta {
+  background: transparent;
+  color: var(--primary-neon);
+  border: 2px solid var(--primary-neon);
+  border-radius: 0;
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+}
+
+.btn-cta:hover {
+  background-color: var(--primary-neon);
+  color: var(--bg-dark);
+  box-shadow: 0 0 20px var(--primary-neon);
+  transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4));
+  z-index: 1;
+}
+
+.hero>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Cards */
+.card,
+.product-card,
+.service-item {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before,
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-neon), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.card:hover::before,
+.product-card:hover::before {
+  transform: translateX(100%);
+}
+
+.card:hover,
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(102, 252, 241, 0.1);
+  border-color: var(--secondary-neon);
+}
+
+/* Footer */
+footer {
+  background-color: #050608;
+  color: var(--text-main);
+  padding: 3rem 5%;
+  border-top: 1px solid #333;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-section h3 {
+  margin-bottom: 1.5rem;
+  color: var(--primary-neon);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #222;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Forms */
+input,
+select,
+textarea {
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid #333;
+  color: var(--text-bright);
+  padding: 0.8rem;
+  border-radius: 0;
+  font-family: var(--font-body);
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-neon);
+  box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+}
+
+/* Utility */
+.text-neon {
+  color: var(--primary-neon);
+  text-shadow: 0 0 5px rgba(102, 252, 241, 0.5);
+}
+
+.text-accent {
+  color: var(--accent-red);
+}
